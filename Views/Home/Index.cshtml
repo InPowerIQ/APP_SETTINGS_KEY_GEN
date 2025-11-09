@@ -1,0 +1,325 @@
+﻿@using static APP_SETTINGS_KEY_GEN.Controllers.HomeController
+@* @{
+    ViewData["Title"] = "APP SETTINGS GENERATOR";
+} *@
+
+@{
+    var message = TempData["Message"] as string;
+}
+
+@model OutputModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   @*  <title>@ViewData["Title"]</title> *@
+    <!-- Bootstrap CSS for layout/styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        .popup {
+            background-color: darkolivegreen;
+            color: white; /* Change text color to white */
+            font-weight: bold; /* Make text bold */
+            padding: 20px;
+            border-radius: 10px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px; /* Adjust the width as needed */
+            text-align: center;
+            display: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+        }
+        body {
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            height: 100vh; /* full viewport height */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Main content container with overflow control */
+        .content-area {
+            flex: 1; /* fill remaining space */
+            overflow-y: auto; /* scroll only inside this area */
+            padding: 5px;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 70%;
+            background-color: #fff;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        button.copy-btn {
+            margin-left: 10px;
+            height: 38px;
+        }
+
+        /* Flex container for input + button */
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+
+        footer {
+                 position: fixed;
+                 bottom: 0;
+                 width: 100%;
+                 background-color: #212529;
+                 padding: 10px 0;
+        }
+
+    </style>
+</head>
+<body>
+    @if (!string.IsNullOrEmpty(message))
+    {
+        <div id="popup" class="popup">
+            @message
+        </div>
+    }
+
+<form id="homeform" method="post" asp-controller="Home" asp-action="GenAppSettings">
+        <!-- Main content container with overflow control -->
+        <div class="content-area">
+            <div class="container">
+                @*   <div class="title">APP SETTINGS GENERATOR</div> *@
+
+                <!-- Input row 1 -->
+                <div class="form-group row">
+                    <label style="background-color: khaki;" for="folderPath">Enter the folder path to download the json file</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" name="folderPath" id="folderPath" class="form-control" placeholder="Folder Path" required value="@(Model.FolderPath ?? "")"/>
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('folderPath')">Copy To Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 2 -->
+                <div class="form-group row">
+                    <label style="background-color: khaki;" for="mvcEnvVar">Enter/Generate MVC Environment Variable</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="mvcEnvVar" name="mvcEnvVar" class="form-control" placeholder="MVC Environment Variable" value="@(Model.MvcEnvVar ?? "")"/>
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('mvcEnvVar')">Copy To Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 3 -->
+                <div class="form-group row">
+                    <label style="background-color: khaki;" for="apiEnvVar">Enter/Generate API Environment Variable</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="apiEnvVar" name="apiEnvVar" class="form-control" placeholder="API Environment Variable" value="@(Model.ApiEnvVar  ?? "")"/>
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('apiEnvVar')">Copy To Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 4 -->
+                <div class="form-group row">
+                    <label style="background-color: khaki;" for="connectionString">Enter Plain Connection String</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="connectionString" name="connectionString" class="form-control" placeholder="Connection String" value="@(Model.ConnectionString  ?? "")" />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('connectionString')">Copy To Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 5 -->
+                <div class="form-group row">
+                    <label style="background-color: khaki;" for="tnsName">Enter Plain Oracle TNS Name</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="tnsName" name="tnsName" class="form-control" placeholder="TNS Name" value="@(Model.TnsName  ?? "")" />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('tnsName')">Copy To Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 6 -->
+                <div class="form-group row">
+                    <label style="background-color: khaki;" for="tnsDescriptor">Enter Plain Oracle TNS Descriptor</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="tnsDescriptor" name="tnsDescriptor" class="form-control" placeholder="TNS Descriptor" value="@(Model.TnsDescriptor  ?? "")" />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('tnsDescriptor')">Copy To Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 7 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="passwordPublicWeb">Web App - Password Public Key: Replace the "PASPK" json value in MVC application. - Path C:\...\wwwroot\json\values.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" name="passwordPublicWeb" id="passwordPublicWeb" class="form-control" value="@(Model.PasswordPublicWeb  ?? "")" />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('passwordPublicWeb')">Copy Password Public Key to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 8 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="passwordPvt">API - Password Private key: Replace the "PWDPvtKey" json value in API. - Path C:\....\appsettings.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="passwordPvt" class="form-control" value="@(Model.PasswordPvt  ?? "")"  />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('passwordPvt')">Copy Password Private Key to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 9 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="passwordPublicMobile">Mobile App - Password Public Key: Insert/Update the value in the KEY_VALUES table in the DB.</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="passwordPublicMobile" class="form-control" value="@(Model.PasswordPublicMobile  ?? "")" />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('passwordPublicMobile')">Copy Mobile App - Password Public Key to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 10 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="piiPubWeb">Web App - PII Public Key: Replace the "PIIEncPubKey" json value in MVC application. - Path C:\...\wwwroot\json\values.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="piiPubWeb" class="form-control" value="@(Model.PiiPubWeb  ?? "")"  />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('piiPubWeb')">Copy PII Public Key to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 11 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="piiPvtWeb">API - PII Private key: Replace the "PIIEncPvtKey" json value in API. - Path C:\....\appsettings.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="piiPvtWeb" class="form-control" value="@(Model.PiiPvtWeb  ?? "")"  />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('piiPvtWeb')">Copy PII Private Key to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 12 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="piiPubMobile">Mobile App - PII Public Key: Insert/Update the value in the KEY_VALUES table in the DB.</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="piiPubMobile" class="form-control" value="@(Model.PiiPubMobile  ?? "")"  />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('piiPubMobile')">Copy Mobile App - PII Public Key to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 13 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="cookieHashKey">Web App - Cookie Hash Key: Replace the "CookieHashKey" appsettings.json value in MVC application. - Path C:\...\appsettings.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="cookieHashKey" class="form-control" value="@(Model.CookieHashKey  ?? "")"  />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('cookieHashKey')">Copy Cookie Hash Key to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 14 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="jwtKey">API - JWT Key: Replace the "JWT - Key" appsettings.json value in API application. - Path C:\...\appsettings.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="jwtKey" class="form-control" value="@(Model.JwtKey  ?? "")"  />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('jwtKey')">Copy JWT Key to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 15 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="tfaToken">API - TFA Device Trust Token Encrypt Key: Replace the "TFADeviceTrustTokenEncryptKey - Key" appsettings.json value in API application. - Path C:\...\appsettings.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="tfaToken" class="form-control" value="@(Model.TfaToken  ?? "")"  />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('tfaToken')">Copy TFA Device Trust Token to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 16 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="conEncString">API - ConnectionStrings: Replace the "ConnectionStrings - Connection" appsettings.json value in API application. - Path C:\...\appsettings.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="conEncString" class="form-control" value="@(Model.ConEncString  ?? "")"  />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('conEncString')">Copy Connection string to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 17 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="tnsEncName">API - TNSName: Replace the "TNSName" appsettings.json value in API application. - Path C:\...\appsettings.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="tnsEncName" class="form-control" value="@(Model.TnsEncName  ?? "")"  />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('tnsEncName')">Copy TNS Name to Clipboard</button>
+                    </div>
+                </div>
+
+                <!-- Input row 18 -->
+                <div class="form-group row">
+                    <label style="background-color: lightgoldenrodyellow;" for="tnsEncDescriptor">API - TNSDescriptor: Replace the "TNSDescriptor" appsettings.json value in API application. - Path C:\...\appsettings.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="tnsEncDescriptor" class="form-control" value="@(Model.TnsEncDescriptor  ?? "")"  />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('tnsEncDescriptor')">Copy TNS Descriptor to Clipboard</button>
+                    </div>
+                </div>
+
+              @*  <!-- Input row 19 -->
+                <div class="form-group row pb-5">
+                    <label style="background-color: lightgoldenrodyellow;" for="mobLoginCredKey">API - PIIEncLoginCredKey: Replace the "PIIEncLoginCredKey" appsettings.json value in API application. - Path C:\...\appsettings.json</label>
+                    <div class="d-flex w-100 align-items-center">
+                        <input type="text" id="mobLoginCredKey" class="form-control" value="@(Model.MobileLoginCredKey  ?? "")" />
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard('mobLoginCredKey')">Copy Mobile Login Cred Key</button>
+                    </div>
+                </div>  *@
+            </div>
+        </div>
+
+        <footer class="border-top footer text-muted">
+            <div class="container d-flex justify-content-center">
+                <button asp-controller="Home" type="submit" asp-action="GenAppSettings" formmethod="post" class="btn btn-warning mx-2">Generate</button>
+                <button asp-controller="Home" asp-action="ClearFields" class="btn btn-danger mx-2">Clear</button>
+            </div>
+        </footer>
+</form>
+    
+    <!-- JS: Copy to Clipboard -->
+    <script>
+
+        window.onload = function() {
+            var popup = document.getElementById('popup');
+            if (popup) {
+                popup.style.display = 'block';
+                setTimeout(function() {
+                    popup.style.opacity = '0';
+                    setTimeout(function() {
+                        popup.style.display = 'none';
+                    }, 1000); // Fade out duration
+                }, 3000); // Display duration
+            }
+        };
+
+
+        function copyToClipboard(elementId) {
+            event.preventDefault();
+            message = null;
+            const input = document.getElementById(elementId);
+            input.select();
+            input.setSelectionRange(0, 99999); // for mobile devices
+            document.execCommand("copy");
+        }
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

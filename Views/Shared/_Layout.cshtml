@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   @*  <title>@ViewData["Title"] - APP SETTINGS GENERATOR</title> *@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/APP_SETTINGS_KEY_GEN.styles.css" asp-append-version="true" />
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header .navbar {
+            background-color: #343a40; /* Dark gray, customize as needed */
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #ffffff; /* optional page background */
+        }
+
+        footer {
+            background-color: #212529; /* dark background for footer */
+            color: #fff; /* white text for contrast */
+            padding: 10px 0;
+        }
+
+        .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+            max-width: 1700px!important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <!-- Your Navbar content -->
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">APP Settings Generator</a>
+                <!-- ... rest of navbar ... -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main content with scrollbar only inside the content area -->
+    <div class="main-content">
+        @RenderBody()
+    </div>
+
+    <!-- Footer with solid background color -->
+@*     <footer class="border-top footer text-muted">
+        <div class="container d-flex justify-content-center">
+            <button asp-controller="Home" asp-action="GenAppSettings" class="btn btn-primary mx-2">Generate</button>
+            <button asp-controller="Home" asp-action="ClearFields" class="btn btn-secondary mx-2">Clear</button>
+        </div>
+    </footer> *@
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
